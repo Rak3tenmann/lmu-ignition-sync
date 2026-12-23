@@ -4,7 +4,7 @@
 
 A small SimHub plugin by **Hai-o-Pai Racing** that makes a maintained ON/OFF ignition switch follow its position in **Le Mans Ultimate**.
 
-**0.1.0 test build — not a final release.** The original fixed-configuration version works on our rig. The configurable version needs its own hardware acceptance test before public release.
+**0.1.0 public preview.** The configurable plugin has been tested on our LMU rig with a Racebox GTR button box. Other controllers and unusual startup/reconnect sequences need wider community testing; see the acceptance checklist below.
 
 When you enter driving mode, the plugin waits **one second**, then compares the controller switch with LMU's reported ignition. If they differ, it presses your configured ignition key. During driving, changing the switch continues to synchronize the ignition. Matching states produce no key press.
 

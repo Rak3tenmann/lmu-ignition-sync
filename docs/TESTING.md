@@ -2,7 +2,7 @@
 
 Automated checks cover timing, bounded retries, no output during delay or lost focus, re-entry, OFF behavior, settings validation and XML serialization. They do not prove physical input, GUI behavior, LMU integration or cold-start state reporting.
 
-## Before making this repository public
+## Community test checklist
 
 - [ ] Plugin appears and its settings page opens on the installed SimHub version.
 - [ ] New installation is disabled and no personal controller is preselected.
@@ -28,4 +28,6 @@ Record the test date, SimHub and LMU versions, device, outcome and relevant log 
 
 Controller learning/settings were usable, and the log showed correct button-4 ON/OFF transitions and requests via I. LMU did not respond although a physical I key worked. Code review found scan code zero in the configurable build, whereas the previously working build supplied 0x17 for I. The updated build maps the configured virtual key to its Windows scan code for both press and release. Build/logic checks pass; the corrected hardware test remains pending.
 
-Christian subsequently confirmed the scan-code-corrected version works. Requested UI cleanup: use the neutral plugin/title name, retain Hai-o-Pai Racing as author, and start synchronization automatically when a valid mapping is saved. The cleanup build needs its own quick UI/save check.
+Christian subsequently confirmed the scan-code-corrected version works. Requested UI cleanup: use the neutral plugin/title name, retain Hai-o-Pai Racing as author, and start synchronization automatically when a valid mapping is saved.
+
+Christian subsequently accepted the cleanup ("1A") and authorized publication. The configurable plugin is released as a public preview tested on our Racebox GTR/LMU rig. Unchecked items above remain a community checklist, not a claim that every edge case or other controller has been verified.

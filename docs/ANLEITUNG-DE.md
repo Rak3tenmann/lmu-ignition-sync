@@ -2,7 +2,7 @@
 
 # LMU Ignition Sync — Anleitung
 
-**Hai-o-Pai Racing · Testversion 0.1.0**
+**Hai-o-Pai Racing · Öffentliche Vorabversion 0.1.0**
 
 Das Plugin gleicht einen rastenden Zündungsschalter mit der Zündung in Le Mans Ultimate ab. Nach dem Wechsel in den Fahrbetrieb wartet es eine Sekunde. Steht der Schalter auf Ein und die Spielzündung ist aus, sendet es die hinterlegte Zündungstaste. Stimmen beide Zustände überein, passiert nichts. Auch das Ausschalten funktioniert über denselben Abgleich.
 
@@ -21,7 +21,7 @@ Beim Anlernen pausiert die Synchronisierung bis zum Speichern. Ein zusätzlicher
 
 ## Noch zu testen
 
-Die bisherige fest auf unser Rig eingestellte Variante ist praktisch bestätigt. Diese neue einstellbare Version ist ein Teststand. Bitte insbesondere Wiedereinstieg, ausgeschalteten Schalter, Kaltstart mit bereits eingeschaltetem Schalter und USB-Wiederverbindung prüfen. Die vollständige Liste steht in [TESTING.md](TESTING.md).
+Die einstellbare Version wurde auf unserem LMU-Rig mit einer Racebox GTR erfolgreich getestet. Für andere Controller und Sonderfälle freuen wir uns über Rückmeldungen. Bitte insbesondere Wiedereinstieg, ausgeschalteten Schalter, Kaltstart mit bereits eingeschaltetem Schalter und USB-Wiederverbindung prüfen. Die vollständige Liste steht in [TESTING.md](TESTING.md).
 
 Manche Geräte melden eine schon gehaltene Taste beim Start nicht sofort. Dann kann zunächst auch die Liveanzeige falsch sein. Eine nicht gelieferte Schalterstellung kann das Plugin nicht sicher erraten. In diesem Fall einmal Aus/Ein schalten und den Ablauf im Fehlerbericht nennen.
 
