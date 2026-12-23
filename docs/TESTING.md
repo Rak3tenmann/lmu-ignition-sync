@@ -1,0 +1,24 @@
+# Acceptance checklist — 0.1.0
+
+Automated checks cover timing, bounded retries, no output during delay or lost focus, re-entry, OFF behavior, settings validation and XML serialization. They do not prove physical input, GUI behavior, LMU integration or cold-start state reporting.
+
+## Before making this repository public
+
+- [ ] Plugin appears and its settings page opens on the installed SimHub version.
+- [ ] New installation is disabled and no personal controller is preselected.
+- [ ] Controller refresh and manual button selection work.
+- [ ] Learn detects exactly one switch; multiple changes and timeout are explained.
+- [ ] Live OFF/ON display agrees with the physical switch, including inverted input.
+- [ ] Settings survive a SimHub restart.
+- [ ] Switch already ON before LMU starts: enter car, ignition ON after at least one second.
+- [ ] Switch OFF: entry leaves ignition OFF.
+- [ ] Leave car and re-enter with unchanged ON switch: ignition becomes ON again.
+- [ ] Manual ON/OFF changes continue to work in the car.
+- [ ] Pause/menu/replay produces no key presses; return to driving is delayed.
+- [ ] Another foreground application receives no ignition key presses.
+- [ ] USB disconnect/reconnect does not crash SimHub or leave a key held.
+- [ ] Cold Windows/SimHub start with the switch held ON: record whether the initial state is reported.
+- [ ] A second controller/button box is tested, or the limited tested hardware is clearly stated.
+- [ ] Previous working DLL can be restored.
+
+Record the test date, SimHub and LMU versions, device, outcome and relevant log lines. The one-second timing and basic synchronization of the earlier hard-coded plugin were confirmed by Christian on 23 December 2026; this is not acceptance of the new configuration UI.
