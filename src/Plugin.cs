@@ -21,7 +21,7 @@ namespace SimRig.LmuIgnition {
   readonly object sync=new object();
   readonly SyncGate gate=new SyncGate();readonly EntryDelay entry=new EntryDelay();
   DirectInput input;Joystick controller;Settings settings=new Settings();
-  long nextPoll,nextBind,releaseAt,learnUntil;byte pendingKey;
+  long nextPoll,nextBind,releaseAt,learnUntil;byte pendingKey,pendingScan;
   bool releasePending,learning;bool[] previousButtons;
   bool? lastSwitch;string status="Disabled — select your switch in settings.";
   string learningResult="";
@@ -29,9 +29,10 @@ namespace SimRig.LmuIgnition {
   [DllImport("user32.dll")]static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")]static extern uint GetWindowThreadProcessId(IntPtr window,out uint processId);
   [DllImport("user32.dll")]static extern void keybd_event(byte key,byte scan,uint flags,UIntPtr extra);
+  [DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern uint MapVirtualKey(uint code,uint mapType);
   static long Now(){return Stopwatch.GetTimestamp()*1000/Stopwatch.Frequency;}
   static bool LmuFocused(){uint pid;GetWindowThreadProcessId(GetForegroundWindow(),out pid);try{using(var p=Process.GetProcessById((int)pid))return p.ProcessName.Equals("Le Mans Ultimate",StringComparison.OrdinalIgnoreCase);}catch{return false;}}
-  void Release(){if(releasePending){keybd_event(pendingKey,0,2,UIntPtr.Zero);releasePending=false;}}
+  void Release(){if(releasePending){keybd_event(pendingKey,pendingScan,2,UIntPtr.Zero);releasePending=false;}}
   void Disconnect(){Release();if(controller!=null){controller.Dispose();controller=null;}gate.Reset();lastSwitch=null;previousButtons=null;}
   void Log(string text){SimHub.Logging.Current.Info("[Hai-o-Pai LMU Ignition] "+text);}
   public void Init(PluginManager manager){lock(sync){PluginManager=manager;input=new DirectInput();try{settings=Settings.Load();}catch(Exception e){settings=new Settings();status="Settings could not be loaded: "+e.Message;Log(status);}}}
@@ -76,7 +77,9 @@ namespace SimRig.LmuIgnition {
     status="Switch="+(desired?"ON":"OFF")+" | LMU="+(actual?"ON":"OFF")+(ready?"":" | Waiting 1 second");
     bool focused=LmuFocused();if(!focused){Release();status+=" | Waiting for LMU focus";}
     if(gate.Tick(desired,actual,now,ready&&!releasePending&&focused)){
-     pendingKey=(byte)settings.VirtualKey;keybd_event(pendingKey,0,0,UIntPtr.Zero);releasePending=true;releaseAt=now+100;
+     pendingKey=(byte)settings.VirtualKey;pendingScan=(byte)MapVirtualKey(pendingKey,0);
+     if(pendingScan==0)throw new InvalidOperationException("No keyboard scan code found for the selected ignition key.");
+     keybd_event(pendingKey,pendingScan,0,UIntPtr.Zero);releasePending=true;releaseAt=now+100;
      Log("Request "+(desired?"ON":"OFF")+" via "+KeyNames.Name(pendingKey));
     }
    }catch(Exception e){Disconnect();status=e.Message;nextBind=now+3000;Log("Input unavailable: "+e.Message);}

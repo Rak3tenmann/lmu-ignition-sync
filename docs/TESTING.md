@@ -22,3 +22,7 @@ Automated checks cover timing, bounded retries, no output during delay or lost f
 - [ ] Previous working DLL can be restored.
 
 Record the test date, SimHub and LMU versions, device, outcome and relevant log lines. The one-second timing and basic synchronization of the earlier hard-coded plugin were confirmed by Christian on 23 December 2026; this is not acceptance of the new configuration UI.
+
+## First configurable-build test, 23 December 2026
+
+Controller learning/settings were usable, and the log showed correct button-4 ON/OFF transitions and requests via I. LMU did not respond although a physical I key worked. Code review found scan code zero in the configurable build, whereas the previously working build supplied 0x17 for I. The updated build maps the configured virtual key to its Windows scan code for both press and release. Build/logic checks pass; the corrected hardware test remains pending.
