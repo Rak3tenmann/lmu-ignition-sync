@@ -10,6 +10,7 @@ Automated checks cover timing, bounded retries, no output during delay or lost f
 - [ ] Learn detects exactly one switch; multiple changes and timeout are explained.
 - [ ] Live OFF/ON display agrees with the physical switch, including inverted input.
 - [ ] Settings survive a SimHub restart.
+- [ ] Saving a valid mapping enables synchronization without an extra checkbox; learning pauses it until Save.
 - [ ] Switch already ON before LMU starts: enter car, ignition ON after at least one second.
 - [ ] Switch OFF: entry leaves ignition OFF.
 - [ ] Leave car and re-enter with unchanged ON switch: ignition becomes ON again.
@@ -26,3 +27,5 @@ Record the test date, SimHub and LMU versions, device, outcome and relevant log 
 ## First configurable-build test, 23 December 2026
 
 Controller learning/settings were usable, and the log showed correct button-4 ON/OFF transitions and requests via I. LMU did not respond although a physical I key worked. Code review found scan code zero in the configurable build, whereas the previously working build supplied 0x17 for I. The updated build maps the configured virtual key to its Windows scan code for both press and release. Build/logic checks pass; the corrected hardware test remains pending.
+
+Christian subsequently confirmed the scan-code-corrected version works. Requested UI cleanup: use the neutral plugin/title name, retain Hai-o-Pai Racing as author, and start synchronization automatically when a valid mapping is saved. The cleanup build needs its own quick UI/save check.

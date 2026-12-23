@@ -21,14 +21,14 @@ No additional service, scheduled task or background application is installed. Th
 
 1. Close SimHub. If replacing our earlier local build, back up `SimRig.LmuIgnition.dll` first.
 2. Copy **only** `SimRig.LmuIgnition.dll` from the test package into the SimHub installation folder, alongside `SimHubWPF.exe`.
-3. Start SimHub and enable **Hai-o-Pai Racing — LMU Ignition Sync** in its plugin list if required.
+3. Start SimHub and enable **LMU Ignition Sync** in its plugin list if required. The author is **Hai-o-Pai Racing**.
 4. Open **LMU Ignition Sync** in SimHub. Select your controller.
 5. Click **Learn switch**, leave the switch OFF briefly, then move it ON within 15 seconds. The detected button uses **1-based numbering**. You can also enter the button number manually.
 6. Select the ignition key that matches LMU's binding. Default: **I**. Supported: A–Z, 0–9, F1–F12, without modifiers.
-7. Tick **Enable synchronization**, then **Save settings**. Check the live switch display in both physical positions. Use **Invert switch** if necessary, then save again.
+7. Click **Save settings** to start synchronization automatically. Check the live switch display in both physical positions. Use **Invert switch** if necessary, then save again.
 8. Start LMU, leave the ignition switch ON, enter the car and wait one second. LMU must have keyboard focus.
 
-Learning disables synchronization until you explicitly enable and save it again. Settings are stored per Windows user in `%LOCALAPPDATA%\HaiOPaiRacing\LmuIgnitionSync\settings.xml`.
+Learning pauses synchronization until you save settings again. No additional enable checkbox is required. To disable the plugin completely, use SimHub's plugin list. Settings are stored per Windows user in `%LOCALAPPDATA%\HaiOPaiRacing\LmuIgnitionSync\settings.xml`.
 
 ## Testing and known limits
 

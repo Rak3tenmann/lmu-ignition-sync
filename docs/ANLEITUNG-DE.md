@@ -14,10 +14,10 @@ Das Plugin gleicht einen rastenden Zündungsschalter mit der Zündung in Le Mans
 4. Die Buttonbox bzw. den Controller auswählen.
 5. **Learn switch** drücken: Schalter kurz auf Aus stehen lassen, anschließend innerhalb von 15 Sekunden auf Ein stellen. Alternativ die Tastennummer manuell eintragen. Die Nummerierung beginnt bei 1.
 6. Bei **LMU ignition key** die in LMU zugewiesene Zündungstaste wählen, beispielsweise **I**. Buchstaben, Ziffern und F1–F12 ohne Zusatztasten werden unterstützt.
-7. **Enable synchronization** einschalten und **Save settings** drücken. Die Liveanzeige in beiden Schalterstellungen kontrollieren. Falls Ein/Aus vertauscht sind, **Invert switch** aktivieren und erneut speichern.
+7. **Save settings** drücken. Damit startet die Synchronisierung automatisch. Die Liveanzeige in beiden Schalterstellungen kontrollieren. Falls Ein/Aus vertauscht sind, **Invert switch** aktivieren und erneut speichern.
 8. LMU starten, Schalter auf Ein lassen und ins Auto einsteigen. Nach einer Sekunde sollte die Zündung eingeschaltet werden. Das LMU-Fenster muss aktiv sein, auch bei VR.
 
-Beim Anlernen wird die Synchronisierung ausgeschaltet. Danach ausdrücklich wieder aktivieren und speichern.
+Beim Anlernen pausiert die Synchronisierung bis zum Speichern. Ein zusätzlicher Aktivierungshaken ist nicht nötig. Ganz abschalten lässt sich das Plugin in SimHubs Pluginliste.
 
 ## Noch zu testen
 

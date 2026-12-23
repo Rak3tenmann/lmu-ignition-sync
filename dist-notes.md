@@ -1,6 +1,6 @@
 Private test build 0.1.0 — not approved for public release.
 
-Test update: restore keyboard scan codes for key-down and key-up. The initial configurable build recognized the switch but sent scan code zero; LMU did not respond on our test rig. Physical retest of this correction is pending.
+Test update: restore keyboard scan codes for key-down and key-up. Christian confirmed the correction works. Latest UI cleanup removes branding from the plugin name/title and the redundant enable checkbox; saving a valid mapping starts synchronization. Hai-o-Pai Racing remains the plugin author. Quick UI/save retest pending.
 
 - Configurable controller and 1-based button number, with a 15-second learn mode.
 - Configurable input polarity and ignition key (A–Z, 0–9, F1–F12).
